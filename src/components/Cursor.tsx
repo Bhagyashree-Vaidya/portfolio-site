@@ -2,12 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 export default function Cursor() {
+  const pathname = usePathname();
+  const isV2 = Boolean(pathname?.startsWith("/v2"));
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
+    if (isV2) return;
+
     const mouseMove = (e: MouseEvent) => {
       setMousePosition({
         x: e.clientX,
@@ -36,7 +41,9 @@ export default function Cursor() {
       window.removeEventListener("mousemove", mouseMove);
       window.removeEventListener("mouseover", mouseOver);
     };
-  }, []);
+  }, [isV2]);
+
+  if (isV2) return null;
 
   return (
     <motion.div
