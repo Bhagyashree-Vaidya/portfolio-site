@@ -4,7 +4,6 @@ import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useState } from "react";
 import Link from "next/link";
 import { Great_Vibes } from "next/font/google";
-import { usePathname } from "next/navigation";
 import { PERSON } from "@/lib/site";
 
 const cursiveFont = Great_Vibes({ weight: "400", subsets: ["latin"] });
@@ -32,7 +31,6 @@ export default function Navigation() {
   const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = usePathname();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 50) {
@@ -41,8 +39,6 @@ export default function Navigation() {
       setScrolled(false);
     }
   });
-
-  if (pathname?.startsWith("/v2")) return null;
 
   return (
     <motion.header

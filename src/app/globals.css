@@ -64,19 +64,3 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-
-.font-v2-serif {
-  font-family: var(--font-v2-serif), Georgia, serif;
-}
-
-@media print {
-  html,
-  body {
-    background: #FFFFFF !important;
-    color: #111111 !important;
-  }
-
-  [data-nav-chrome] {
-    display: none !important;
-  }
-}
