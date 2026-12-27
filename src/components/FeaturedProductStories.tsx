@@ -72,7 +72,7 @@ export default function FeaturedProductStories() {
   const inView = useInView(sectionRef, { once: true, margin: "300px 0px" });
 
   const activeProject = projects[expandedIndex];
-  const activeColor = readableOn(activeProject.color || '#E86F93', '#FAF8F4', 3);
+  const activeColor = readableOn(activeProject.color || '#E86F93', '#FFFFFF', 3);
 
   return (
     <Section id="work" className="!py-[40px] mt-[10vh] relative overflow-visible">
